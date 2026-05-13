@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SolarCRM - Vistoria Técnica</title>
+    <style>
+        :root {
+            --primary: #1e293b;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --bg: #f1f5f9;
+            --text: #334155;
+            --border: #e2e8f0;
+        }
+
+        body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 0; }
+        
+        header { background: var(--primary); color: white; padding: 1.5rem; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+        header h1 { margin: 0; font-size: 1.2rem; letter-spacing: 1px; }
+
+        .container { max-width: 650px; margin: 20px auto; padding: 10px; }
+
+        .card { background: white; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); border: 1px solid var(--border); }
+        .card h2 { font-size: 1rem; color: var(--primary); border-left: 4px solid var(--accent); padding-left: 10px; margin-top: 0; margin-bottom: 20px; text-transform: uppercase; }
+
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: #64748b; }
+        input, select, textarea { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; box-sizing: border-box; font-size: 1rem; outline: none; transition: 0.2s; }
+        input:focus { border-color: var(--accent); }
+
+        .row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+
+        /* Estilo das Fotos */
+        .photo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+        .photo-item { position: relative; background: #f8fafc; border: 2px dashed var(--border); border-radius: 10px; padding: 15px; text-align: center; min-height: 100px; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: 0.3s; }
+        .photo-item:active { background: #f1f5f9; }
+        .photo-item span { font-size: 0.75rem; font-weight: 500; color: #64748b; margin-top: 8px; }
+        .photo-item input[type="file"] { position: absolute; width: 100%; height: 100%; top: 0; left: 0; opacity: 0; cursor: pointer; }
+        .preview { width: 100%; height: 100px; object-fit: cover; border-radius: 6px; display: none; margin-top: 10px; }
+        .icon { font-size: 1.5rem; }
+
+        .btn-submit { background: var(--success); color: white; border: none; padding: 20px; width: 100%; border-radius: 12px; font-size: 1.1rem; font-weight: bold; cursor: pointer; margin-top: 20px; box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.3); }
+        
+        .infra-toggle { background: #fffbeb; border: 1px solid #fef3c7; padding: 15px; border-radius: 8px; display: none; margin-top: 10px; }
+
+        @media (max-width: 480px) { .photo-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>SOLAR CRM | VISTORIA TÉCNICA</h1>
+</header>
+
+<div class="container">
+    <form id="crmForm">
+        
+        <div class="card">
+            <h2>👤 Identificação do Cliente</h2>
+            <div class="form-group"><label>Nome do Cliente</label><input type="text" name="nome"></div>
+            <div class="form-group"><label>Endereço Completo</label><input type="text" name="endereco"></div>
+            <div class="form-group"><label>Data da Vistoria</label><input type="date" name="data"></div>
+        </div>
+
+        <div class="card">
+            <h2>⚡ Informações Técnicas (Entrada)</h2>
+            <div class="row">
+                <div class="form-group"><label>Bitola Cabo Entrada (mm²)</label><input type="number" name="bitola_in"></div>
+                <div class="form-group"><label>Bitola Cabo Saída (mm²)</label><input type="number" name="bitola_out"></div>
+            </div>
+            <div class="row">
+                <div class="form-group"><label>Disjuntor Entrada (A)</label><input type="text" name="disjuntor"></div>
+                <div class="form-group">
+                    <label>Curva</label>
+                    <select name="curva"><option>B</option><option>C</option><option>D</option></select>
+                </div>
+            </div>
+            <div class="row">
+                <div class="form-group"><label>Tensão (V)</label><input type="number" name="tensao"></div>
+                <div class="form-group"><label>Corrente Entrada (A)</label><input type="number" name="corrente"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🏠 Telhado e Estrutura</h2>
+            <div class="form-group">
+                <label>Tipo do Telhado</label>
+                <select name="tipo_telhado">
+                    <option>Cerâmico</option><option>Fibrocimento</option><option>Metálico</option><option>Laje</option><option>Solo</option>
+                </select>
+            </div>
+            <div class="form-group"><label>Estrutura do Telhado</label><input type="text" name="estrutura" placeholder="Madeira, Metálica, etc"></div>
+            <div class="form-group"><label>Área Útil do Telhado (m²)</label><input type="number" name="area"></div>
+        </div>
+
+        <div class="card">
+            <h2>⚙️ Detalhes do Sistema</h2>
+            <div class="form-group">
+                <label>Tipo do Equipamento</label>
+                <select name="equipamento">
+                    <option>Inversor OnGrid</option><option>OffGrid</option><option>Híbrido</option><option>Microinversor</option>
+                </select>
+            </div>
+            <div class="row">
+                <div class="form-group"><label>Dist. Inversor ao CA (m)</label><input type="number" name="dist_ca"></div>
+                <div class="form-group"><label>Dist. QGDT à Conexão (m)</label><input type="number" name="dist_qgdt"></div>
+            </div>
+            <div class="form-group">
+                <label>Necessário Infra de Sobrepor?</label>
+                <select name="infra" onchange="toggleInfra(this.value)">
+                    <option value="nao">Não</option><option value="sim">Sim</option>
+                </select>
+                <div id="infra_box" class="infra-toggle">
+                    <label>Quantidade/Metragem da Infra</label>
+                    <input type="text" name="infra_qtd" placeholder="Ex: 15m de eletroduto 3/4">
+                </div>
+            </div>
+            <div class="row">
+                <div class="form-group"><label>Consumo (kWh/Mês)</label><input type="number" name="consumo"></div>
+                <div class="form-group">
+                    <label>Aumento de Carga?</label>
+                    <select name="aumento_carga"><option>Não</option><option>Sim</option></select>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📸 Galeria de Vistoria (Toque para tirar foto)</h2>
+            <div class="photo-grid">
+                <div class="photo-item"><div class="icon">🆔</div><span>Identificação (RG/CNH)</span><input type="file" accept="image/*" capture="environment" onchange="handleImg(this)"><img class="preview"></div>
+                <div class="photo-item"><div class="icon">📑</div><span>Conta de Luz</span><input type="file" accept="image/*" capture="environment" onchange="handleImg(this)"><img class="preview"></div>
+                
+                <div class="photo-item"><div class="icon">📟</div><span>Medidor</span><input type="file" accept="image/*" capture="environment" onchange="handleImg(this)"><img class="preview"></div>
+                <div class="photo-item"><div class="icon">🔌</div><span>Disjuntor Entrada</span><input type="file" accept="image/*" capture="environment" onchange="handleImg(this)"><img class="preview"></div>
+                <div class="photo-item"><div class="icon">📏</div><span>Bitola Entrada</span><input type="file" accept="image/*" capture="environment" onchange="handleImg(this)"><img class="preview"></div>
+                <div class="photo-item"><div class="icon">📏</div><span>Bitola Saída</span><input type="file" accept="image/*" capture="environment" onchange="handleImg(this)"><img class="preview"></div>
+                
+                <div class="photo-item"><div class="icon">🏠</div><span>Foto do Telhado</span><input type="file" accept="image/*" capture="environment" onchange="handleImg(this)"><img class="preview"></div>
+                <div class="photo-item"><div class="icon">🧭</div><span>Foto da Bússola</span><input type="file" accept="image/*" capture="environment" onchange="handleImg(this)"><img class="preview"></div>
+                <div class="photo-item"><div class="icon">🏗️</div><span>Estrutura Telhado</span><input type="file" accept="image/*" capture="environment" onchange="handleImg(this)"><img class="preview"></div>
+                <div class="photo-item"><div class="icon">⚡</div><span>Foto do QGBT</span><input type="file" accept="image/*" capture="environment" onchange="handleImg(this)"><img class="preview"></div>
+            </div>
+        </div>
+
+        <button type="button" class="btn-submit" onclick="finish()">FINALIZAR VISTORIA</button>
+    </form>
+</div>
+
+<script>
+    function toggleInfra(val) {
+        document.getElementById('infra_box').style.display = (val === 'sim') ? 'block' : 'none';
+    }
+
+    function handleImg(input) {
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            const preview = input.parentElement.querySelector('.preview');
+            const icon = input.parentElement.querySelector('.icon');
+            const span = input.parentElement.querySelector('span');
+            
+            reader.onload = function(e) {
+                preview.src = e.target.result;
+                preview.style.display = 'block';
+                icon.style.display = 'none';
+                span.style.background = 'rgba(255,255,255,0.8)';
+                span.style.position = 'absolute';
+                span.style.bottom = '5px';
+                input.parentElement.style.border = '2px solid var(--success)';
+            }
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    function finish() {
+        const nome = document.getElementsByName('nome')[0].value;
+        if(!nome) {
+            alert("Por favor, preencha ao menos o nome do cliente.");
+            return;
+        }
+        alert("Vistoria de " + nome + " finalizada com sucesso! Os dados foram processados pelo SolarCRM.");
+        // Em um sistema real, aqui você usaria fetch() para enviar o JSON e as fotos para o servidor.
+        console.log("Dados prontos para envio...");
+    }
+</script>
+
+</body>
+</html>
